@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk / Daftar — PasarKu</title>
+  <meta name="description" content="Masuk atau buat akun baru di PasarKu untuk pengalaman belanja terbaik." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="auth-page">
+  <div class="auth-bg"></div>
+
+  <!-- Orbs -->
+  <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+    <div style="position:absolute;width:400px;height:400px;background:var(--primary);filter:blur(120px);opacity:0.08;top:-100px;right:-100px;border-radius:50%"></div>
+    <div style="position:absolute;width:300px;height:300px;background:var(--secondary);filter:blur(100px);opacity:0.08;bottom:-50px;left:-50px;border-radius:50%"></div>
+  </div>
+
+  <div class="auth-card">
+    <!-- Logo -->
+    <div class="auth-logo">
+      <img src="assets/logo smk 1 ketapang (1).png" alt="Logo PasarKu" style="width:72px;height:72px;object-fit:contain;margin:0 auto 12px;display:block;border-radius:var(--radius-lg);background:white;padding:6px;box-shadow:0 4px 16px rgba(0,0,0,0.15)" />
+      <div class="logo-text">Larini</div>
+      <p>Marketplace Lokal Indonesia</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login" onclick="switchAuthTab('login')">Masuk</button>
+      <button class="auth-tab" data-tab="register" onclick="switchAuthTab('register')">Daftar</button>
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginForm" class="auth-form">
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label">Email / No. HP</label>
+          <div style="position:relative">
+            <input type="text" class="form-input" placeholder="Email atau nomor HP" style="padding-left:42px" required id="loginId" />
+            <i class="fas fa-user" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.9rem"></i>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" style="display:flex;justify-content:space-between">
+            Kata Sandi
+            <a href="#" style="color:var(--primary);font-weight:600;font-size:0.82rem">Lupa password?</a>
+          </label>
+          <div style="position:relative">
+            <input type="password" class="form-input" placeholder="Minimal 8 karakter" style="padding-left:42px;padding-right:42px" required id="loginPass" />
+            <i class="fas fa-lock" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.9rem"></i>
+            <button type="button" onclick="togglePwd('loginPass','eyeLogin')" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer;padding:4px">
+              <i class="far fa-eye" id="eyeLogin"></i>
+            </button>
+          </div>
+        </div>
+        <div class="form-group" style="display:flex;align-items:center;gap:8px">
+          <input type="checkbox" id="rememberMe" style="accent-color:var(--primary);width:15px;height:15px;cursor:pointer" />
+          <label for="rememberMe" style="font-size:0.85rem;color:var(--text-secondary);cursor:pointer">Ingat saya</label>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:14px">
+          <i class="fas fa-sign-in-alt"></i> Masuk
+        </button>
+      </form>
+
+      <div class="auth-divider"><span>atau masuk dengan</span></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <button onclick="socialLogin('Google')" style="padding:12px;background:var(--bg-glass-light);border:1px solid var(--border);border-radius:var(--radius-md);color:var(--text-primary);cursor:pointer;font-size:0.88rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;transition:var(--transition-bounce)" onmouseenter="this.style.transform='translateY(-2px)'" onmouseleave="this.style.transform=''">
+          <i class="fab fa-google" style="color:#EA4335"></i> Google
+        </button>
+        <button onclick="socialLogin('Facebook')" style="padding:12px;background:var(--bg-glass-light);border:1px solid var(--border);border-radius:var(--radius-md);color:var(--text-primary);cursor:pointer;font-size:0.88rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;transition:var(--transition-bounce)" onmouseenter="this.style.transform='translateY(-2px)'" onmouseleave="this.style.transform=''">
+          <i class="fab fa-facebook-f" style="color:#1877F2"></i> Facebook
+        </button>
+      </div>
+
+      <p style="text-align:center;margin-top:20px;font-size:0.85rem;color:var(--text-muted)">
+        Belum punya akun? 
+        <a href="#" onclick="switchAuthTab('register')" style="color:var(--primary);font-weight:600">Daftar Sekarang</a>
+      </p>
+    </div>
+
+    <!-- Register Form -->
+    <div id="registerForm" class="auth-form" style="display:none">
+      <form onsubmit="handleRegister(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Nama Depan *</label>
+            <input type="text" class="form-input" placeholder="Nama depan" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nama Belakang *</label>
+            <input type="text" class="form-input" placeholder="Nama belakang" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email *</label>
+          <div style="position:relative">
+            <input type="email" class="form-input" placeholder="email@contoh.com" style="padding-left:42px" required />
+            <i class="fas fa-envelope" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.9rem"></i>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nomor HP *</label>
+          <div style="position:relative">
+            <input type="tel" class="form-input" placeholder="08xxxxxxxxxx" style="padding-left:42px" required />
+            <i class="fas fa-phone" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.9rem"></i>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Kata Sandi *</label>
+          <div style="position:relative">
+            <input type="password" class="form-input" placeholder="Minimal 8 karakter" style="padding-left:42px;padding-right:42px" required id="regPass" />
+            <i class="fas fa-lock" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.9rem"></i>
+            <button type="button" onclick="togglePwd('regPass','eyeReg')" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer">
+              <i class="far fa-eye" id="eyeReg"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Password Strength -->
+        <div style="margin:-10px 0 16px">
+          <div style="display:flex;gap:4px;margin-bottom:4px">
+            <div class="pwd-bar" style="flex:1;height:3px;border-radius:3px;background:var(--border);transition:background 0.3s" id="pwdBar1"></div>
+            <div class="pwd-bar" style="flex:1;height:3px;border-radius:3px;background:var(--border);transition:background 0.3s" id="pwdBar2"></div>
+            <div class="pwd-bar" style="flex:1;height:3px;border-radius:3px;background:var(--border);transition:background 0.3s" id="pwdBar3"></div>
+            <div class="pwd-bar" style="flex:1;height:3px;border-radius:3px;background:var(--border);transition:background 0.3s" id="pwdBar4"></div>
+          </div>
+          <span id="pwdStrengthText" style="font-size:0.72rem;color:var(--text-muted)">Kekuatan password</span>
+        </div>
+
+        <div class="form-group" style="display:flex;align-items:flex-start;gap:10px">
+          <input type="checkbox" id="agreeReg" required style="accent-color:var(--primary);width:15px;height:15px;margin-top:2px;cursor:pointer" />
+          <label for="agreeReg" style="font-size:0.82rem;color:var(--text-secondary);cursor:pointer;line-height:1.5">
+            Saya setuju dengan <a href="#" style="color:var(--primary)">Syarat & Ketentuan</a> dan <a href="#" style="color:var(--primary)">Kebijakan Privasi</a> PasarKu
+          </label>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:14px">
+          <i class="fas fa-user-plus"></i> Buat Akun
+        </button>
+      </form>
+
+      <p style="text-align:center;margin-top:20px;font-size:0.85rem;color:var(--text-muted)">
+        Sudah punya akun? 
+        <a href="#" onclick="switchAuthTab('login')" style="color:var(--primary);font-weight:600">Masuk di sini</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+function togglePwd(inputId, iconId) {
+  const input = document.getElementById(inputId);
+  const icon = document.getElementById(iconId);
+  if (input.type === 'password') {
+    input.type = 'text';
+    icon.className = 'far fa-eye-slash';
+  } else {
+    input.type = 'password';
+    icon.className = 'far fa-eye';
+  }
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  showToast('Selamat datang kembali! 👋', 'success');
+  setTimeout(() => window.location.href = 'index.html', 1200);
+}
+
+function handleRegister(e) {
+  e.preventDefault();
+  showToast('Akun berhasil dibuat! Selamat bergabung 🎉', 'success');
+  setTimeout(() => window.location.href = 'index.html', 1200);
+}
+
+function socialLogin(provider) {
+  showToast(`Menghubungkan dengan ${provider}...`, 'info');
+  setTimeout(() => {
+    showToast('Login berhasil! 👋', 'success');
+    setTimeout(() => window.location.href = 'index.html', 1000);
+  }, 1500);
+}
+
+// Password strength meter
+const regPassInput = document.getElementById('regPass');
+if (regPassInput) {
+  regPassInput.addEventListener('input', function() {
+    const val = this.value;
+    let strength = 0;
+    if (val.length >= 8) strength++;
+    if (/[A-Z]/.test(val)) strength++;
+    if (/[0-9]/.test(val)) strength++;
+    if (/[^A-Za-z0-9]/.test(val)) strength++;
+    
+    const colors = ['', '#ef4444', '#f59e0b', '#3b82f6', '#10b981'];
+    const labels = ['', 'Lemah', 'Cukup', 'Kuat', 'Sangat Kuat'];
+    
+    for (let i = 1; i <= 4; i++) {
+      const bar = document.getElementById(`pwdBar${i}`);
+      bar.style.background = i <= strength ? colors[strength] : 'var(--border)';
+    }
+    
+    const txt = document.getElementById('pwdStrengthText');
+    if (txt) {
+      txt.textContent = val.length > 0 ? labels[strength] || 'Lemah' : 'Kekuatan password';
+      txt.style.color = colors[strength] || 'var(--text-muted)';
+    }
+  });
+}
+</script>
+</body>
+</html>

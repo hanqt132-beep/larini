@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — PasarKu</title>
+  <meta name="description" content="Selesaikan pembelian Anda di PasarKu dengan aman dan mudah." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">
+    <img src="assets/logo smk 1 ketapang (1).png" alt="Logo PasarKu" class="brand-logo" /> PasarKu
+  </a>
+  <div class="navbar-actions" style="margin-left:auto">
+    <button class="nav-btn theme-toggle" title="Ganti Tema"><i class="fas fa-sun"></i></button>
+    <button class="nav-btn" onclick="window.location.href='index.html'" title="Beranda"><i class="fas fa-home"></i></button>
+    <button class="nav-btn" onclick="openCart()" title="Keranjang">
+      <i class="fas fa-cart-shopping"></i>
+      <span class="nav-badge cart-count-badge" style="display:none">0</span>
+    </button>
+  </div>
+</nav>
+
+<main class="main-content" style="margin-top:calc(var(--navbar-h) + 16px)">
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="index.html"><i class="fas fa-home"></i> Beranda</a>
+    <i class="fas fa-chevron-right"></i>
+    <span>Checkout</span>
+  </div>
+
+  <h1 class="page-hero-title" style="font-size:1.6rem;font-weight:800;margin-bottom:24px">
+    <i class="fas fa-credit-card" style="color:var(--primary)"></i> Checkout Pembelian
+  </h1>
+
+  <!-- Progress Steps -->
+  <div style="display:flex;align-items:center;gap:0;margin-bottom:32px;max-width:600px">
+    <div style="display:flex;flex-direction:column;align-items:center;flex:1">
+      <div style="width:36px;height:36px;border-radius:50%;background:var(--primary);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem">1</div>
+      <span style="font-size:0.75rem;color:var(--primary);font-weight:600;margin-top:6px">Keranjang</span>
+    </div>
+    <div style="flex:1;height:2px;background:var(--primary);margin-bottom:20px"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;flex:1">
+      <div style="width:36px;height:36px;border-radius:50%;background:var(--primary);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem">2</div>
+      <span style="font-size:0.75rem;color:var(--primary);font-weight:600;margin-top:6px">Pengiriman</span>
+    </div>
+    <div style="flex:1;height:2px;background:var(--border);margin-bottom:20px"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;flex:1">
+      <div style="width:36px;height:36px;border-radius:50%;background:var(--bg-card);border:2px solid var(--border);color:var(--text-muted);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem">3</div>
+      <span style="font-size:0.75rem;color:var(--text-muted);margin-top:6px">Selesai</span>
+    </div>
+  </div>
+
+  <div class="checkout-grid">
+    <!-- Form -->
+    <div>
+      <form id="checkoutForm">
+        <!-- Data Pembeli -->
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-xl);padding:28px;margin-bottom:20px">
+          <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:8px">
+            <i class="fas fa-user" style="color:var(--primary)"></i> Data Pembeli
+          </h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Nama Lengkap *</label>
+              <input type="text" class="form-input" placeholder="Nama lengkap Anda" required id="fullName" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nomor HP *</label>
+              <input type="tel" class="form-input" placeholder="08xxxxxxxxxx" required id="phone" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email *</label>
+            <input type="email" class="form-input" placeholder="email@contoh.com" required id="email" />
+          </div>
+        </div>
+
+        <!-- Alamat Pengiriman -->
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-xl);padding:28px;margin-bottom:20px">
+          <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:8px">
+            <i class="fas fa-location-dot" style="color:var(--primary)"></i> Alamat Pengiriman
+          </h3>
+          <div class="form-group">
+            <label class="form-label">Alamat Lengkap *</label>
+            <textarea class="form-textarea" placeholder="Jl. Contoh No. 123, RT/RW, Kelurahan..." required id="address"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Kota / Kabupaten *</label>
+              <input type="text" class="form-input" placeholder="Contoh: Surabaya" required id="city" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Kode Pos *</label>
+              <input type="text" class="form-input" placeholder="60111" required id="postal" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Provinsi</label>
+            <select class="form-select" id="province">
+              <option value="">-- Pilih Provinsi --</option>
+              <option>Aceh</option><option>Sumatera Utara</option><option>Sumatera Barat</option>
+              <option>Riau</option><option>Kepulauan Riau</option><option>Jambi</option>
+              <option>Sumatera Selatan</option><option>Bangka Belitung</option><option>Bengkulu</option>
+              <option>Lampung</option><option>Banten</option><option>DKI Jakarta</option>
+              <option>Jawa Barat</option><option>Jawa Tengah</option><option>DI Yogyakarta</option>
+              <option>Jawa Timur</option><option>Bali</option><option>NTB</option><option>NTT</option>
+              <option>Kalimantan Barat</option><option>Kalimantan Tengah</option><option>Kalimantan Selatan</option>
+              <option>Kalimantan Timur</option><option>Kalimantan Utara</option>
+              <option>Sulawesi Utara</option><option>Sulawesi Tengah</option><option>Sulawesi Selatan</option>
+              <option>Sulawesi Tenggara</option><option>Gorontalo</option><option>Sulawesi Barat</option>
+              <option>Maluku</option><option>Maluku Utara</option><option>Papua</option><option>Papua Barat</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Catatan untuk Penjual</label>
+            <textarea class="form-textarea" placeholder="Instruksi khusus, warna, ukuran, dll." style="min-height:70px" id="notes"></textarea>
+          </div>
+        </div>
+
+        <!-- Metode Pembayaran -->
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-xl);padding:28px;margin-bottom:20px">
+          <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:8px">
+            <i class="fas fa-wallet" style="color:var(--primary)"></i> Metode Pembayaran
+          </h3>
+          <div class="payment-methods" style="grid-template-columns:repeat(3,1fr)">
+            <div class="payment-method" onclick="selectPayment(this)">
+              <i class="fas fa-university"></i>
+              <span>Transfer Bank</span>
+            </div>
+            <div class="payment-method" onclick="selectPayment(this)">
+              <i class="fas fa-qrcode"></i>
+              <span>QRIS</span>
+            </div>
+            <div class="payment-method" onclick="selectPayment(this)">
+              <i class="fas fa-money-bill-wave"></i>
+              <span>Bayar di Tempat (COD)</span>
+            </div>
+            <div class="payment-method" onclick="selectPayment(this)">
+              <i class="fas fa-mobile-screen-button" style="color:#00aed6"></i>
+              <span>GoPay</span>
+            </div>
+            <div class="payment-method" onclick="selectPayment(this)">
+              <i class="fas fa-mobile-alt" style="color:#4d3fff"></i>
+              <span>OVO</span>
+            </div>
+            <div class="payment-method" onclick="selectPayment(this)">
+              <i class="fas fa-credit-card"></i>
+              <span>Kartu Kredit/Debit</span>
+            </div>
+          </div>
+
+          <!-- Transfer Bank Info (conditional) -->
+          <div id="bankInfo" style="display:none;margin-top:20px;padding:16px;background:var(--bg-glass-light);border:1px solid var(--border);border-radius:var(--radius-md)">
+            <div style="font-weight:600;margin-bottom:12px;font-size:0.9rem">Informasi Rekening:</div>
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:0.88rem">
+              <div style="display:flex;justify-content:space-between">
+                <span style="color:var(--text-secondary)">Bank BCA</span>
+                <strong>1234-5678-90</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between">
+                <span style="color:var(--text-secondary)">Bank Mandiri</span>
+                <strong>0987-6543-21</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between">
+                <span style="color:var(--text-secondary)">Atas Nama</span>
+                <strong>Larini</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- QRIS Image placeholder -->
+          <!-- QRIS -->
+<div id="qrisInfo" class="qris-box">
+  <div class="qris-card">
+    <img src="assets/qris.jpeg" alt="QRIS PasarKu" class="qris-image">
+
+    <h4 class="qris-title">Scan QRIS</h4>
+    <p class="qris-desc">
+      Gunakan Mobile Banking / E-Wallet untuk menyelesaikan pembayaran
+    </p>
+  </div>
+</div>
+                Scan QRIS Larini
+            <p style="font-size:0.8rem;color:var(--text-muted)">Scan QR Code di atas menggunakan aplikasi mobile banking / e-wallet Anda</p>
+          </div>
+        </div>
+
+        <button type="submit" class="checkout-btn" id="payBtn">
+          <i class="fas fa-lock"></i> Bayar Sekarang — <span id="payBtnTotal"></span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Order Summary -->
+    <div>
+      <div class="order-summary-card">
+        <div class="order-summary-title">
+          <i class="fas fa-receipt" style="color:var(--primary)"></i> Ringkasan Pesanan
+        </div>
+        <div id="orderSummaryItems"></div>
+        <div class="summary-divider"></div>
+        <div class="summary-row"><span class="label">Subtotal</span><span class="value" id="summarySubtotal">Rp 0</span></div>
+        <div class="summary-row"><span class="label">Ongkos Kirim</span><span class="value" id="summaryOngkir">Rp 15.000</span></div>
+        <div class="summary-row"><span class="label">Diskon</span><span class="value" style="color:var(--accent)">- Rp 0</span></div>
+        <div class="summary-divider"></div>
+        <div class="summary-row total"><span class="label">Total Bayar</span><span class="value" id="summaryTotal">Rp 0</span></div>
+
+        <div style="margin-top:16px;padding:12px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:var(--radius-md);font-size:0.82rem;color:var(--accent);display:flex;align-items:center;gap:8px">
+          <i class="fas fa-shield-halved"></i>
+          Transaksi Anda dilindungi sistem escrow Larini
+        </div>
+
+        <div style="margin-top:12px;padding:12px;background:var(--bg-glass-light);border-radius:var(--radius-md);font-size:0.8rem;color:var(--text-muted)">
+          <i class="fas fa-truck" style="color:var(--primary)"></i> Estimasi tiba: <strong>1-3 hari kerja</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Cart Sidebar (reuse) -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3><i class="fas fa-cart-shopping" style="color:var(--primary)"></i> Keranjang</h3>
+    <button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total-row"><span class="label">Subtotal</span><span class="value" id="cartSubtotal">Rp 0</span></div>
+    <div class="cart-total-row"><span class="label">Ongkir</span><span class="value" id="cartOngkir">Rp 15.000</span></div>
+    <div class="cart-total-row grand" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+      <span class="label">Total</span><span class="value" id="cartTotal">Rp 0</span>
+    </div>
+    <button class="cart-checkout-btn" onclick="goToCheckout()"><i class="fas fa-credit-card"></i> Checkout</button>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+// Update pay button total
+function updatePayBtn() {
+  const total = getCartTotal() + 15000;
+  const el = document.getElementById('payBtnTotal');
+  if (el) el.textContent = formatRp(total);
+}
+updatePayBtn();
+
+// Show bank / qris info based on selection
+const origSelect = selectPayment;
+window.selectPayment = function(el) {
+  document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('active'));
+  el.classList.add('active');
+  const txt = el.querySelector('span').textContent;
+  document.getElementById('bankInfo').style.display = txt.includes('Bank') ? 'block' : 'none';
+  document.getElementById('qrisInfo').style.display = txt.includes('QRIS') ? 'block' : 'none';
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Larini — Marketplace Lokal Indonesia</title>
+  <meta name="description"
+    content="PasarKu adalah marketplace lokal Indonesia. Belanja makanan, minuman, jajanan, dan pesan jasa terpercaya. Dukung UMKM lokal bersama kami!" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">
+      <img src="assets/logo smk 1 ketapang (1).png" alt="Logo PasarKu" class="brand-logo" />
+      Larini
+    </a>
+
+    <div class="navbar-search">
+      <input type="text" class="search-input" placeholder="Cari produk, makanan, jasa..."
+        oninput="handleSearch(this.value)" onkeyup="handleSearch(this.value)" autocomplete="off" id="mainSearch" />
+      <button class="search-btn" onclick="handleSearch(document.getElementById('mainSearch').value)">
+        <i class="fas fa-search"></i>
+      </button>
+      <div class="search-suggestions" id="searchSuggestions" style="display:none"></div>
+    </div>
+
+    <div class="navbar-actions">
+      <button class="nav-btn theme-toggle" title="Ganti Tema">
+        <i class="fas fa-sun"></i>
+      </button>
+      <button class="nav-btn" onclick="toggleMobileSearch()" title="Cari" id="mobileSearchBtn" style="display:none">
+        <i class="fas fa-search"></i>
+      </button>
+      <button class="nav-btn" onclick="openCart()" title="Keranjang">
+        <i class="fas fa-cart-shopping"></i>
+        <span class="nav-badge cart-count-badge" style="display:none">0</span>
+      </button>
+      <button class="nav-btn" onclick="window.location.href='login.html'" title="Wishlist">
+        <i class="far fa-heart"></i>
+      </button>
+      <button class="nav-login-btn" onclick="window.location.href='login.html'">
+        <i class="fas fa-user"></i> Masuk
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Search Bar -->
+  <div class="mobile-search-bar" id="mobileSearchBar" style="display:none">
+    <input type="text" placeholder="Cari produk..." oninput="handleSearch(this.value)" />
+  </div>
+
+  <!-- ========== CATEGORY BAR ========== -->
+  <div class="category-bar">
+    <button class="cat-btn active" data-cat="all" onclick="setCategory('all')">
+      <i class="fas fa-th-large"></i> Semua
+    </button>
+    <button class="cat-btn" data-cat="makanan" onclick="setCategory('makanan')">
+      🍱 Makanan
+    </button>
+    <button class="cat-btn" data-cat="minuman" onclick="setCategory('minuman')">
+      🥤 Minuman
+    </button>
+    <button class="cat-btn" data-cat="snack" onclick="setCategory('snack')">
+      🍿 Jajanan
+    </button>
+    <button class="cat-btn" data-cat="jasa" onclick="setCategory('jasa')">
+      🔧 Jasa
+    </button>
+    <button class="cat-btn" data-cat="umkm" onclick="setCategory('umkm')">
+      🌿 UMKM Lokal
+    </button>
+    <button class="cat-btn" onclick="window.location.href='jasa-web.html'">
+      🌐 Jasa Web UMKM
+    </button>
+    <button class="cat-btn" onclick="window.location.href='checkout.html'">
+      💳 Pembayaran
+    </button>
+  </div>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main-content">
+
+    <!-- HERO BANNER -->
+    <div class="hero-banner">
+      <div class="hero-bg-decoration"></div>
+      <div class="hero-orbs">
+        <div class="hero-orb"></div>
+        <div class="hero-orb"></div>
+        <div class="hero-orb"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-fire"></i> Flash Sale Hari Ini!</div>
+        <h1 class="hero-title">Belanja & Pesan<br><span>Jasa Lokal</span><br>Lebih Mudah</h1>
+        <p class="hero-subtitle">Makanan, minuman, jajanan, dan layanan jasa terpercaya dari penjual lokal terbaik
+          Indonesia.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="setCategory('makanan')">
+            <i class="fas fa-utensils"></i> Belanja Makanan
+          </button>
+          <button class="btn-outline" onclick="setCategory('jasa')">
+            <i class="fas fa-tools"></i> Pesan Jasa
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="stat-num">12K+</span>
+            <span class="stat-label">Produk Tersedia</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-num">3.4K+</span>
+            <span class="stat-label">Penjual Aktif</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-num">98%</span>
+            <span class="stat-label">Kepuasan Pelanggan</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-dots">
+        <div class="hero-dot active"></div>
+        <div class="hero-dot"></div>
+        <div class="hero-dot"></div>
+      </div>
+    </div>
+
+    <!-- PROMO STRIP -->
+    <div class="promo-strip">
+      <div class="promo-card orange" onclick="setCategory('makanan')">
+        <div class="promo-card-icon">🍱</div>
+        <div class="promo-card-content">
+          <div class="promo-card-title">Diskon s/d 40%</div>
+          <div class="promo-card-sub">Semua Menu Makanan</div>
+        </div>
+        <div class="promo-card-bg"></div>
+      </div>
+      <div class="promo-card purple" onclick="setCategory('jasa')">
+        <div class="promo-card-icon">🔧</div>
+        <div class="promo-card-content">
+          <div class="promo-card-title">Jasa Profesional</div>
+          <div class="promo-card-sub">IT, Desain, Bengkel</div>
+        </div>
+        <div class="promo-card-bg"></div>
+      </div>
+      <div class="promo-card green" onclick="window.location.href='jasa-web.html'">
+        <div class="promo-card-icon">🌐</div>
+        <div class="promo-card-content">
+          <div class="promo-card-title">Web UMKM GRATIS</div>
+          <div class="promo-card-sub">Daftarkan bisnis Anda!</div>
+        </div>
+        <div class="promo-card-bg"></div>
+      </div>
+    </div>
+
+    <!-- CATEGORY EXPLORER -->
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">
+          <div class="title-icon"><i class="fas fa-th-large"></i></div>
+          Jelajahi Kategori
+        </h2>
+      </div>
+      <div class="category-grid">
+        <div class="category-card" onclick="setCategory('makanan')">
+          <span class="cat-icon">🍱</span>
+          <div class="cat-name">Makanan</div>
+          <div class="cat-count">18 produk</div>
+        </div>
+        <div class="category-card" onclick="setCategory('minuman')">
+          <span class="cat-icon">🥤</span>
+          <div class="cat-name">Minuman</div>
+          <div class="cat-count">12 produk</div>
+        </div>
+        <div class="category-card" onclick="setCategory('snack')">
+          <span class="cat-icon">🍿</span>
+          <div class="cat-name">Jajanan</div>
+          <div class="cat-count">14 produk</div>
+        </div>
+        <div class="category-card" onclick="setCategory('jasa')">
+          <span class="cat-icon">🔧</span>
+          <div class="cat-name">Jasa Bengkel</div>
+          <div class="cat-count">2 layanan</div>
+        </div>
+        <div class="category-card" onclick="setCategory('jasa')">
+          <span class="cat-icon">💻</span>
+          <div class="cat-name">Instalasi OS</div>
+          <div class="cat-count">2 layanan</div>
+        </div>
+        <div class="category-card" onclick="setCategory('jasa')">
+          <span class="cat-icon">🌐</span>
+          <div class="cat-name">Jaringan LAN</div>
+          <div class="cat-count">2 layanan</div>
+        </div>
+        <div class="category-card" onclick="setCategory('jasa')">
+          <span class="cat-icon">🔌</span>
+          <div class="cat-name">Mikrotik</div>
+          <div class="cat-count">2 layanan</div>
+        </div>
+        <div class="category-card" onclick="setCategory('jasa')">
+          <span class="cat-icon">🎨</span>
+          <div class="cat-name">Desain</div>
+          <div class="cat-count">2 layanan</div>
+        </div>
+        <div class="category-card" onclick="setCategory('jasa')">
+          <span class="cat-icon">🖥️</span>
+          <div class="cat-name">Aplikasi Web</div>
+          <div class="cat-count">2 layanan</div>
+        </div>
+        <div class="category-card" onclick="window.location.href='jasa-web.html'">
+          <span class="cat-icon">🆓</span>
+          <div class="cat-name">Web UMKM</div>
+          <div class="cat-count">Gratis!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT SECTION -->
+    <div class="section" id="productSection">
+      <div class="section-header">
+        <h2 class="section-title">
+          <div class="title-icon"><i class="fas fa-fire"></i></div>
+          Produk Terlaris
+        </h2>
+        <a href="#" class="section-link">Lihat Semua <i class="fas fa-chevron-right"></i></a>
+      </div>
+
+      <div class="filter-bar">
+        <span class="filter-chip active" onclick="filterChip(this,'all-sub')">Semua</span>
+        <span class="filter-chip" onclick="filterChip(this,'makanan')">Makanan</span>
+        <span class="filter-chip" onclick="filterChip(this,'minuman')">Minuman</span>
+        <span class="filter-chip" onclick="filterChip(this,'snack')">Jajanan</span>
+        <select class="sort-select" onchange="sortProducts(this.value)">
+          <option value="default">Urutkan: Default</option>
+          <option value="price-asc">Harga: Rendah ke Tinggi</option>
+          <option value="price-desc">Harga: Tinggi ke Rendah</option>
+          <option value="rating">Rating Tertinggi</option>
+          <option value="sold">Terlaris</option>
+        </select>
+      </div>
+
+      <div class="product-grid" id="mainProductGrid">
+        <!-- Dynamic content -->
+      </div>
+    </div>
+
+    <!-- SERVICE SECTION -->
+    <div class="section" id="serviceSection">
+      <div class="section-header">
+        <h2 class="section-title">
+          <div class="title-icon"><i class="fas fa-tools"></i></div>
+          Layanan Jasa Terpercaya
+        </h2>
+        <a href="#" class="section-link" onclick="setCategory('jasa')">Lihat Semua <i
+            class="fas fa-chevron-right"></i></a>
+      </div>
+      <div class="service-grid" id="mainServiceGrid">
+        <!-- Dynamic content -->
+      </div>
+    </div>
+
+    <!-- ========== UMKM PARTNER CARDS ========== -->
+    <div class="section" id="umkmSection">
+      <div class="section-header">
+        <h2 class="section-title">
+          <div class="title-icon"><i class="fas fa-store"></i></div>
+          UMKM Partner Kami
+        </h2>
+        <span class="section-link" style="cursor:default;font-size:0.82rem;color:var(--text-muted)">Mitra terpercaya Larini</span>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="umkm-filter-bar" id="umkmFilterBar">
+        <button class="umkm-pill active" data-ucat="all">🏪 Semua</button>
+        <button class="umkm-pill" data-ucat="makanan">🍱 Makanan</button>
+        <button class="umkm-pill" data-ucat="minuman">🥤 Minuman</button>
+        <button class="umkm-pill" data-ucat="snack">🍿 Jajanan</button>
+        <button class="umkm-pill" data-ucat="jasa">🔧 Jasa</button>
+      </div>
+
+      <!-- Card Grid -->
+      <div class="umkm-grid" id="umkmGrid"></div>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">
+          <div class="title-icon"><i class="fas fa-star"></i></div>
+          Kata Pelanggan Kami
+        </h2>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:20px"
+        id="testimonialGrid">
+        <!-- Rendered by JS below -->
+      </div>
+    </div>
+
+    <!-- UMKM CTA -->
+    <div
+      style="background:linear-gradient(135deg,#16213e,#0f3460); border-radius:var(--radius-xl); padding:48px 40px; text-align:center; position:relative; overflow:hidden; margin-bottom:40px">
+      <div
+        style="position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(99,102,241,0.2),transparent 70%);pointer-events:none">
+      </div>
+      <div style="position:relative;z-index:1">
+        <div style="font-size:3rem;margin-bottom:16px">🌐</div>
+        <h2 style="font-size:1.8rem;font-weight:800;margin-bottom:12px">Punya UMKM? Dapatkan Website <span
+            style="background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">GRATIS!</span>
+        </h2>
+        <p style="color:rgba(255,255,255,0.7);max-width:500px;margin:0 auto 28px;font-size:1rem">Kami bantu UMKM Anda go
+          digital. Website profesional, gratis tanpa biaya tersembunyi.</p>
+        <button class="btn-primary" onclick="window.location.href='jasa-web.html'" style="margin:0 auto">
+          <i class="fas fa-rocket"></i> Daftar Sekarang - GRATIS
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text"><img src="assets/logo smk 1 ketapang (1).png" alt="Logo PasarKu" class="footer-logo" />
+          Larini</div>
+        <p>Marketplace lokal Indonesia yang menghubungkan pembeli dan penjual lokal. Dukung UMKM lokal, belanja lebih
+          mudah dan terpercaya.</p>
+        <div class="footer-social">
+          <div class="social-btn"><i class="fab fa-facebook-f"></i></div>
+          <div class="social-btn"><i class="fab fa-instagram"></i></div>
+          <div class="social-btn"><i class="fab fa-whatsapp"></i></div>
+          <div class="social-btn"><i class="fab fa-youtube"></i></div>
+          <div class="social-btn"><i class="fab fa-tiktok"></i></div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Belanja</h4>
+        <ul>
+          <li><a href="#" onclick="setCategory('makanan')"><i class="fas fa-chevron-right"></i> Makanan</a></li>
+          <li><a href="#" onclick="setCategory('minuman')"><i class="fas fa-chevron-right"></i> Minuman</a></li>
+          <li><a href="#" onclick="setCategory('snack')"><i class="fas fa-chevron-right"></i> Jajanan</a></li>
+          <li><a href="#" onclick="setCategory('jasa')"><i class="fas fa-chevron-right"></i> Jasa</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Layanan</h4>
+        <ul>
+          <li><a href="jasa-web.html"><i class="fas fa-chevron-right"></i> Web UMKM Gratis</a></li>
+          <li><a href="checkout.html"><i class="fas fa-chevron-right"></i> Pembayaran</a></li>
+          <li><a href="login.html"><i class="fas fa-chevron-right"></i> Akun Saya</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Lacak Pesanan</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Bantuan</h4>
+        <ul>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Pusat Bantuan</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Kebijakan Privasi</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Syarat Ketentuan</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Hubungi Kami</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Larini. Semua hak dilindungi.</span>
+      <div class="footer-payment">
+        <span class="payment-badge">Transfer Bank</span>
+        <span class="payment-badge">QRIS</span>
+        <span class="payment-badge">COD</span>
+        <span class="payment-badge">GoPay</span>
+        <span class="payment-badge">OVO</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== CART SIDEBAR ========== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3><i class="fas fa-cart-shopping" style="color:var(--primary)"></i> Keranjang Belanja</h3>
+      <button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <i class="fas fa-cart-shopping"></i>
+        <p>Keranjang masih kosong</p>
+        <small style="color:var(--text-muted)">Yuk mulai belanja!</small>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total-row">
+        <span class="label">Subtotal</span>
+        <span class="value" id="cartSubtotal">Rp 0</span>
+      </div>
+      <div class="cart-total-row">
+        <span class="label">Ongkir</span>
+        <span class="value" id="cartOngkir">Rp 15.000</span>
+      </div>
+      <div class="cart-total-row grand" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+        <span class="label">Total</span>
+        <span class="value" id="cartTotal">Rp 0</span>
+      </div>
+      <button class="cart-checkout-btn" onclick="goToCheckout()">
+        <i class="fas fa-credit-card"></i> Lanjut ke Pembayaran
+      </button>
+    </div>
+  </div>
+
+  <!-- ========== PRODUCT MODAL ========== -->
+  <div class="modal-overlay" id="productModalOverlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal" id="productModal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Detail Produk</h3>
+        <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ========== UMKM DETAIL PAGE OVERLAY ========== -->
+  <div id="umkmPageOverlay" style="display:none;position:fixed;inset:0;z-index:300;background:var(--bg-main);overflow-y:auto;">
+    <!-- Topbar -->
+    <div style="position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:14px 16px;background:rgba(var(--bg-main-rgb,250,247,242),0.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);">
+      <button onclick="closeUmkmPage()" style="width:38px;height:38px;border:1.5px solid var(--primary);border-radius:50%;background:transparent;color:var(--primary);cursor:pointer;display:grid;place-items:center;font-size:14px;flex-shrink:0;transition:all .2s;" onmouseenter="this.style.background='var(--primary)';this.style.color='#fff'" onmouseleave="this.style.background='transparent';this.style.color='var(--primary)'"><i class="fas fa-arrow-left"></i></button>
+      <span id="umkmPageTopTitle" style="font-weight:700;font-size:1rem;color:var(--text-primary);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></span>
+      <button onclick="shareUmkmPage()" style="border:none;background:var(--bg-glass-light);color:var(--text-muted);padding:8px 14px;border-radius:30px;cursor:pointer;font-size:0.82rem;display:flex;align-items:center;gap:6px;transition:all .2s;" onmouseenter="this.style.background='var(--primary)';this.style.color='#fff'" onmouseleave="this.style.background='var(--bg-glass-light)';this.style.color='var(--text-muted)'">
+        <i class="fas fa-share-nodes"></i> Bagikan
+      </button>
+    </div>
+    <!-- Content injected by JS -->
+    <div id="umkmPageContent"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Additional home page scripts
+    function filterChip(el, cat) {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      if (cat === 'all-sub') { State.activeCategory = 'all'; }
+      else { State.activeCategory = cat; }
+      renderFilteredContent();
+    }
+
+    function sortProducts(val) {
+      const grid = document.getElementById('mainProductGrid');
+      if (!grid) return;
+      let products = [...STORE_DATA.products];
+      if (State.activeCategory !== 'all') products = products.filter(p => p.category === State.activeCategory);
+      if (val === 'price-asc') products.sort((a, b) => a.price - b.price);
+      else if (val === 'price-desc') products.sort((a, b) => b.price - a.price);
+      else if (val === 'rating') products.sort((a, b) => b.rating - a.rating);
+      else if (val === 'sold') products.sort((a, b) => b.sold - a.sold);
+      grid.innerHTML = products.map(renderProductCard).join('');
+    }
+
+    // Fix modal overlay ID
+    document.getElementById('productModalOverlay')?.addEventListener('click', function (e) {
+      if (e.target === this) closeModal();
+    });
+
+    // Render testimonials
+    const tGrid = document.getElementById('testimonialGrid');
+    if (tGrid && typeof STORE_DATA !== 'undefined') {
+      tGrid.innerHTML = STORE_DATA.testimonials.map(t => `
+    <div class="animate-fade-up" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;transition:var(--transition-bounce)" onmouseenter="this.style.transform='translateY(-5px)'" onmouseleave="this.style.transform=''">
+      <div style="display:flex;gap:4px;color:var(--warning);margin-bottom:12px">${'<i class=\'fas fa-star\'></i>'.repeat(t.rating)}</div>
+      <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.7;margin-bottom:16px">"${t.comment}"</p>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:40px;height:40px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem">${t.avatar}</div>
+        <div>
+          <div style="font-weight:700;font-size:0.9rem">${t.name}</div>
+          <div style="font-size:0.75rem;color:var(--text-muted)"><i class="fas fa-location-dot" style="color:var(--primary)"></i> ${t.location}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+    }
+
+    // ══════════════════════════════════════════════════════
+    //  UMKM PARTNER DATA — lengkap dengan produk & sosmed
+    // ══════════════════════════════════════════════════════
+    const UMKM_PARTNERS = [
+      {
+        id: 'u1', emoji: '🍲', name: 'Rawon Setan Surabaya', category: 'makanan',
+        location: 'Surabaya, Jawa Timur',
+        desc: 'Rawon daging sapi khas Surabaya legendaris, dimasak slow-cook 6 jam dengan rempah kluwek asli pilihan. Telah melayani pelanggan sejak 1987 dengan resep turun-temurun yang tidak berubah.',
+        rating: 4.9, sold: 4500, yearFounded: 1987,
+        social: { whatsapp: 'https://wa.me/6281234000001', instagram: 'https://instagram.com/rawon.setan', tiktok: 'https://tiktok.com/@rawon_setan_sby' },
+        banner: 'linear-gradient(135deg,#7f1d1d 0%,#b91c1c 100%)',
+        accent: '#ef4444', catLabel: '🍱 Makanan',
+        products: [
+          { id:'up1a', name:'Rawon Daging Sapi Spesial', emoji:'🍲', price:30000, originalPrice:38000, discount:21, rating:4.9, sold:4500, badge:'hot', category:'Makanan',
+            desc:'Rawon khas Surabaya dengan potongan daging sapi pilihan, kuah kluwek pekat, tauge, telur asin, dan kerupuk. Porsi jumbo, dibungkus daun pisang.',
+            wa:'https://wa.me/6281234000001?text=Saya+mau+pesan+Rawon+Daging+Spesial' },
+          { id:'up1b', name:'Rawon Iga Bakar Premium', emoji:'🥩', price:45000, originalPrice:null, discount:0, rating:4.9, sold:1200, badge:'new', category:'Makanan',
+            desc:'Rawon dengan iga sapi bakar bumbu rempah. Daging empuk lepas dari tulang, kuah hitam legit. Pilihan terbaik untuk penikmat rawon sejati.',
+            wa:'https://wa.me/6281234000001?text=Saya+mau+pesan+Rawon+Iga+Bakar+Premium' },
+          { id:'up1c', name:'Paket Rawon Keluarga (4 Porsi)', emoji:'🍱', price:99000, originalPrice:128000, discount:23, rating:4.8, sold:780, badge:'sale', category:'Paket',
+            desc:'Paket hemat 4 porsi rawon untuk keluarga. Termasuk nasi, kerupuk udang, sambel, dan es teh manis. Gratis ongkir area Surabaya.',
+            wa:'https://wa.me/6281234000001?text=Saya+mau+pesan+Paket+Rawon+Keluarga' },
+          { id:'up1d', name:'Rawon Kaleng Ready-to-Cook 400g', emoji:'🥫', price:42000, originalPrice:null, discount:0, rating:4.8, sold:320, badge:'hot', category:'Kemasan',
+            desc:'Rawon instan dalam kaleng 400g. Bumbu asli, tinggal tambah daging & air. Tahan 18 bulan. Cocok sebagai oleh-oleh atau stok darurat.',
+            wa:'https://wa.me/6281234000001?text=Saya+mau+pesan+Rawon+Kaleng+Ready-to-Cook' },
+        ]
+      },
+      {
+        id: 'u2', emoji: '🥔', name: 'SnackKita Bandung', category: 'snack',
+        location: 'Bandung, Jawa Barat',
+        desc: 'Produsen keripik singkong pedas legendaris level 1–5 sejak 2010. Produksi harian menggunakan singkong segar lokal, digoreng minyak kelapa murni tanpa pengawet. Sudah dikirim ke 34 provinsi.',
+        rating: 4.9, sold: 8900, yearFounded: 2010,
+        social: { whatsapp: 'https://wa.me/6281234000002', instagram: 'https://instagram.com/snackkita.bdg', tiktok: 'https://tiktok.com/@snackkita_official', tokopedia: 'https://tokopedia.com/snackkita' },
+        banner: 'linear-gradient(135deg,#78350f 0%,#d97706 100%)',
+        accent: '#d97706', catLabel: '🍿 Jajanan',
+        products: [
+          { id:'up2a', name:'Keripik Singkong Pedas Level 5', emoji:'🥔', price:12000, originalPrice:18000, discount:33, rating:4.9, sold:8900, badge:'hot', category:'Keripik',
+            desc:'Level terpedas! Dibalur cabai rawit merah + cabai setan. Tidak disarankan untuk yang tidak kuat pedas. Kemasan 100g, crispy sampai kehabisan.',
+            wa:'https://wa.me/6281234000002?text=Saya+mau+pesan+Keripik+Pedas+Level+5' },
+          { id:'up2b', name:'Keripik Singkong BBQ Smoky', emoji:'🍖', price:13000, originalPrice:null, discount:0, rating:4.8, sold:3200, badge:'new', category:'Keripik',
+            desc:'Rasa BBQ smoky dengan sentuhan rempah Amerika Latin. Cocok untuk semua umur. Kemasan 100g, resealable pouch.',
+            wa:'https://wa.me/6281234000002?text=Saya+mau+pesan+Keripik+BBQ+Smoky' },
+          { id:'up2c', name:'Bundle 5 Rasa SnackKita', emoji:'🎁', price:55000, originalPrice:70000, discount:21, rating:4.9, sold:1800, badge:'sale', category:'Bundle',
+            desc:'Paket 5 rasa: Original, Pedas L3, Pedas L5, BBQ, dan Balado. Masing-masing 100g. Cocok sebagai oleh-oleh atau hampers.',
+            wa:'https://wa.me/6281234000002?text=Saya+mau+pesan+Bundle+5+Rasa+SnackKita' },
+          { id:'up2d', name:'Basreng Pedas Manis 150g', emoji:'🍡', price:9000, originalPrice:13000, discount:31, rating:4.9, sold:7800, badge:'hot', category:'Basreng',
+            desc:'Bakso goreng tipis renyah dengan bumbu pedas manis. Topping wijen dan daun jeruk. Cocok untuk teman nonton atau camilan kantor.',
+            wa:'https://wa.me/6281234000002?text=Saya+mau+pesan+Basreng+Pedas+Manis' },
+          { id:'up2e', name:'Cireng Isi Keju Saus Pedas', emoji:'🫓', price:10000, originalPrice:null, discount:0, rating:4.7, sold:3200, badge:'new', category:'Cireng',
+            desc:'Cireng isi keju mozzarella, dibalur saus pedas manis. Digoreng saat order untuk menjaga kerenyahan. Isi 6 pcs per porsi.',
+            wa:'https://wa.me/6281234000002?text=Saya+mau+pesan+Cireng+Isi+Keju' },
+        ]
+      },
+      {
+        id: 'u3', emoji: '🧋', name: 'Boba House Surabaya', category: 'minuman',
+        location: 'Surabaya, Jawa Timur',
+        desc: 'Spesialis Brown Sugar Milk Tea & Taro Boba premium sejak 2018. Semua bahan premium tanpa pengawet, boba dibuat setiap pagi, susu fresh grade A. Bisa custom level manis dan es.',
+        rating: 4.8, sold: 2800, yearFounded: 2018,
+        social: { whatsapp: 'https://wa.me/6281234000003', instagram: 'https://instagram.com/bobahouse.sby', tiktok: 'https://tiktok.com/@bobahouse_id' },
+        banner: 'linear-gradient(135deg,#312e81 0%,#6d28d9 100%)',
+        accent: '#7c3aed', catLabel: '🥤 Minuman',
+        products: [
+          { id:'up3a', name:'Brown Sugar Milk Tea Boba', emoji:'🧋', price:22000, originalPrice:null, discount:0, rating:4.8, sold:2800, badge:'hot', category:'Milk Tea',
+            desc:'Signature drink! Teh oolong premium + susu segar + brown sugar syrup + boba kenyal. Level manis dan es bisa disesuaikan.',
+            wa:'https://wa.me/6281234000003?text=Saya+mau+pesan+Brown+Sugar+Milk+Tea' },
+          { id:'up3b', name:'Taro Latte Creamy', emoji:'🟣', price:24000, originalPrice:28000, discount:14, rating:4.8, sold:1100, badge:'sale', category:'Latte',
+            desc:'Bubuk taro alami + susu fresh + foam oat milk. Rasa creamy natural, warna ungu cantik. Tersedia panas/dingin.',
+            wa:'https://wa.me/6281234000003?text=Saya+mau+pesan+Taro+Latte+Creamy' },
+          { id:'up3c', name:'Matcha Red Bean Milk Tea', emoji:'🍵', price:25000, originalPrice:null, discount:0, rating:4.9, sold:890, badge:'new', category:'Milk Tea',
+            desc:'Matcha premium Uji Jepang + red bean paste + susu segar. Perpaduan pahit manis yang sempurna. Level manis bisa dikurangi.',
+            wa:'https://wa.me/6281234000003?text=Saya+mau+pesan+Matcha+Red+Bean' },
+          { id:'up3d', name:'Es Campur Boba Special', emoji:'🍧', price:18000, originalPrice:22000, discount:18, rating:4.7, sold:560, badge:'sale', category:'Es Campur',
+            desc:'Es campur tradisional modern: cincau, nangka, alpukat, boba, sirup merah, dan santan. Segar dan mengenyangkan.',
+            wa:'https://wa.me/6281234000003?text=Saya+mau+pesan+Es+Campur+Boba+Special' },
+        ]
+      },
+      {
+        id: 'u4', emoji: '🎨', name: 'CreativeStudio', category: 'jasa',
+        location: 'Bandung, Jawa Barat',
+        desc: 'Studio desain grafis profesional berpengalaman 8 tahun. Spesialis identitas visual UMKM: logo, brosur, sosial media, dan packaging. Sudah menangani 420+ klien UMKM di seluruh Indonesia.',
+        rating: 4.8, sold: 420, yearFounded: 2016,
+        social: { whatsapp: 'https://wa.me/6281234000004', instagram: 'https://instagram.com/creativestudio.id', tiktok: 'https://tiktok.com/@creativestudio_design', website: 'https://creativestudio.id' },
+        banner: 'linear-gradient(135deg,#0c4a6e 0%,#0891b2 100%)',
+        accent: '#0891b2', catLabel: '🔧 Jasa',
+        products: [
+          { id:'up4a', name:'Desain Logo Brand / UMKM Profesional', emoji:'🎨', price:150000, originalPrice:null, discount:0, rating:4.8, sold:420, badge:'hot', category:'Desain',
+            desc:'Desain logo vector profesional: 3 konsep + revisi unlimited. File AI, PNG, JPG, PDF. Garansi puas atau uang kembali.',
+            wa:'https://wa.me/6281234000004?text=Saya+mau+pesan+Desain+Logo' },
+          { id:'up4b', name:'Desain Brosur / Flyer Digital', emoji:'📄', price:80000, originalPrice:100000, discount:20, rating:4.7, sold:680, badge:'sale', category:'Desain',
+            desc:'Desain flyer/brosur promosi untuk media sosial atau cetak. 2 revisi gratis, format PNG/PDF. Selesai dalam 1x24 jam.',
+            wa:'https://wa.me/6281234000004?text=Saya+mau+pesan+Desain+Brosur' },
+          { id:'up4c', name:'Paket Sosial Media 12 Konten', emoji:'📱', price:350000, originalPrice:500000, discount:30, rating:4.8, sold:185, badge:'sale', category:'Sosmed',
+            desc:'12 template konten Instagram siap pakai: 6 feed + 6 story. Sesuai brand guideline, font & warna custom, format Canva/AI.',
+            wa:'https://wa.me/6281234000004?text=Saya+mau+pesan+Paket+Sosmed+12+Konten' },
+          { id:'up4d', name:'Desain Kemasan / Packaging Produk', emoji:'📦', price:200000, originalPrice:null, discount:0, rating:4.9, sold:120, badge:'new', category:'Packaging',
+            desc:'Desain kemasan produk UMKM: standing pouch, dus, label, sticker. File siap cetak, mockup 3D gratis. Konsultasi gratis sebelum order.',
+            wa:'https://wa.me/6281234000004?text=Saya+mau+pesan+Desain+Packaging' },
+        ]
+      },
+      {
+        id: 'u5', emoji: '💻', name: 'DevNusantara', category: 'jasa',
+        location: 'Jakarta, DKI Jakarta',
+        desc: 'Tim developer berpengalaman spesialis website UMKM lokal Indonesia. Tech stack modern (React, Laravel), responsif, SEO-ready. Sudah mengerjakan 87+ proyek dengan kepuasan klien 100%.',
+        rating: 4.9, sold: 87, yearFounded: 2020,
+        social: { whatsapp: 'https://wa.me/6281234000005', instagram: 'https://instagram.com/devnusantara.id', website: 'https://devnusantara.id' },
+        banner: 'linear-gradient(135deg,#064e3b 0%,#059669 100%)',
+        accent: '#059669', catLabel: '🔧 Jasa',
+        products: [
+          { id:'up5a', name:'Website Company Profile Responsif', emoji:'🖥️', price:1500000, originalPrice:null, discount:0, rating:4.9, sold:87, badge:'hot', category:'Web',
+            desc:'Website company profile modern, responsif, SEO friendly. Halaman: Beranda, Tentang, Layanan, Portofolio, Kontak. CMS sederhana, 3 revisi desain.',
+            wa:'https://wa.me/6281234000005?text=Saya+mau+pesan+Website+Company+Profile' },
+          { id:'up5b', name:'Toko Online + Admin Panel', emoji:'🛒', price:3500000, originalPrice:4500000, discount:22, rating:5.0, sold:43, badge:'sale', category:'Web',
+            desc:'Website toko online lengkap: katalog produk, keranjang belanja, checkout, payment gateway, admin panel, laporan penjualan. Mobile-friendly.',
+            wa:'https://wa.me/6281234000005?text=Saya+mau+pesan+Toko+Online+Admin+Panel' },
+          { id:'up5c', name:'Landing Page Promosi 1 Halaman', emoji:'📣', price:500000, originalPrice:750000, discount:33, rating:4.9, sold:62, badge:'sale', category:'Web',
+            desc:'Landing page promo produk/jasa 1 halaman. Optimized untuk konversi: headline menarik, CTA whatsapp, countdown timer, testimoni. Deploy gratis 1 tahun.',
+            wa:'https://wa.me/6281234000005?text=Saya+mau+pesan+Landing+Page+Promosi' },
+          { id:'up5d', name:'Maintenance & Update Website Bulanan', emoji:'🔧', price:300000, originalPrice:null, discount:0, rating:4.8, sold:34, badge:'new', category:'Maintenance',
+            desc:'Paket maintenance bulanan: update konten, backup database, security check, performa monitoring. Respons cepat dalam 2 jam kerja.',
+            wa:'https://wa.me/6281234000005?text=Saya+mau+berlangganan+Maintenance+Bulanan' },
+        ]
+      },
+      {
+        id: 'u6', emoji: '🍜', name: 'Mie Pak Budi Wonogiri', category: 'makanan',
+        location: 'Wonogiri, Jawa Tengah',
+        desc: 'Warung mie ayam bakso Wonogiri legendaris sejak 1995. Mie dibuat sendiri setiap pagi dari tepung terigu pilihan. Kaldu sapi bening dimasak minimal 4 jam. Topping ayam dengan bumbu rahasia keluarga.',
+        rating: 4.7, sold: 2100, yearFounded: 1995,
+        social: { whatsapp: 'https://wa.me/6281234000006', instagram: 'https://instagram.com/miepakbudi.wonogiri', tiktok: 'https://tiktok.com/@miepakbudi_original' },
+        banner: 'linear-gradient(135deg,#1e3a5f 0%,#2563eb 100%)',
+        accent: '#2563eb', catLabel: '🍱 Makanan',
+        products: [
+          { id:'up6a', name:'Mie Ayam Bakso Wonogiri Premium', emoji:'🍜', price:15000, originalPrice:20000, discount:25, rating:4.7, sold:2100, badge:'hot', category:'Mie',
+            desc:'Mie ayam khas Wonogiri dengan kaldu sapi bening, potongan ayam bumbu kecap, bakso sapi kenyal, pangsit goreng, dan sayur segar. Porsi besar.',
+            wa:'https://wa.me/6281234000006?text=Saya+mau+pesan+Mie+Ayam+Bakso+Wonogiri' },
+          { id:'up6b', name:'Bakso Urat Sapi Kuah Bening', emoji:'🍢', price:18000, originalPrice:null, discount:0, rating:4.8, sold:890, badge:'new', category:'Bakso',
+            desc:'Bakso urat sapi jumbo, tekstur kenyal dengan serat daging. Kuah bening kaldu sapi + merica. Isi 5 biji per porsi, plus bihun dan sayur.',
+            wa:'https://wa.me/6281234000006?text=Saya+mau+pesan+Bakso+Urat+Sapi' },
+          { id:'up6c', name:'Paket Mie + Es Teh Jumbo', emoji:'🍹', price:19000, originalPrice:23000, discount:17, rating:4.7, sold:760, badge:'sale', category:'Paket',
+            desc:'Paket hemat: 1 porsi mie ayam atau bakso + 1 gelas es teh manis jumbo 500ml. Lebih hemat Rp 4.000 dibanding beli satuan.',
+            wa:'https://wa.me/6281234000006?text=Saya+mau+pesan+Paket+Mie+Es+Teh' },
+        ]
+      },
+    ];
+
+    // ══════════════════════════════════════════════════════
+    //  UMKM DETAIL PAGE FUNCTIONS
+    // ══════════════════════════════════════════════════════
+
+    let _activeUMKMId = null;
+    let _activeUMKMFilter = 'Semua';
+
+    function openUmkmPage(id) {
+      const u = UMKM_PARTNERS.find(x => x.id === id);
+      if (!u) return;
+      _activeUMKMId = id;
+      _activeUMKMFilter = 'Semua';
+      document.getElementById('umkmPageTopTitle').textContent = u.name;
+      renderUmkmDetailContent(u);
+      const overlay = document.getElementById('umkmPageOverlay');
+      overlay.style.display = 'block';
+      overlay.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeUmkmPage() {
+      document.getElementById('umkmPageOverlay').style.display = 'none';
+      document.body.style.overflow = '';
+      _activeUMKMId = null;
+    }
+
+    function shareUmkmPage() {
+      const u = UMKM_PARTNERS.find(x => x.id === _activeUMKMId);
+      const text = u ? `Cek ${u.name} di Larini!` : 'Cek UMKM lokal di Larini!';
+      if (navigator.share) {
+        navigator.share({ title: text, url: window.location.href });
+      } else {
+        navigator.clipboard?.writeText(window.location.href).then(() => showToast('Link disalin!', 'success'));
+      }
+    }
+
+    function renderUmkmDetailContent(u) {
+      // Social buttons
+      const socialDef = {
+        whatsapp:  { icon:'fa-whatsapp', label:'WhatsApp', fab:true,
+          style:'background:#25D366;color:#fff;border:none;' },
+        instagram: { icon:'fa-instagram', label:'Instagram', fab:true,
+          style:'background:linear-gradient(135deg,#f09433,#dc2743,#bc1888);color:#fff;border:none;' },
+        facebook:  { icon:'fa-facebook-f', label:'Facebook', fab:true,
+          style:'background:#1877F2;color:#fff;border:none;' },
+        tiktok:    { icon:'fa-tiktok', label:'TikTok', fab:true,
+          style:'background:#010101;color:#fff;border:none;' },
+        tokopedia: { icon:'fa-store', label:'Tokopedia', fab:false,
+          style:'background:#42b549;color:#fff;border:none;' },
+        website:   { icon:'fa-globe', label:'Website', fab:false,
+          style:'background:var(--bg-glass-light);color:var(--text-primary);border:1px solid var(--border);' },
+      };
+
+      const socialHTML = Object.entries(u.social||{}).map(([key, url]) => {
+        const s = socialDef[key]; if(!s) return '';
+        return `<a href="${url}" target="_blank" rel="noopener"
+          style="display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:30px;font-size:0.8rem;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s;${s.style}"
+          onmouseenter="this.style.transform='translateY(-2px)';this.style.boxShadow='0 4px 14px rgba(0,0,0,0.2)'"
+          onmouseleave="this.style.transform='';this.style.boxShadow=''">
+          <i class="${s.fab?'fab':'fas'} ${s.icon}"></i> ${s.label}
+        </a>`;
+      }).join('');
+
+      // Product categories
+      const cats = ['Semua', ...new Set(u.products.map(p => p.category))];
+
+      // Hero gradient
+      const bannerStyle = u.banner;
+
+      document.getElementById('umkmPageContent').innerHTML = `
+        <!-- Hero -->
+        <div style="position:relative;height:180px;${bannerStyle.startsWith('linear') ? 'background:' + bannerStyle : ''};overflow:hidden;">
+          <div style="position:absolute;inset:0;background-image:radial-gradient(circle at 20% 50%,rgba(255,255,255,0.08),transparent 60%);"></div>
+          <div style="position:absolute;right:-10px;top:-10px;font-size:140px;opacity:0.07;line-height:1;pointer-events:none;">${u.emoji}</div>
+        </div>
+
+        <!-- Profile Card -->
+        <div style="margin:-56px 16px 0;position:relative;z-index:5;">
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:0 8px 32px rgba(0,0,0,0.12);">
+            <!-- Top row -->
+            <div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:16px;">
+              <div style="width:68px;height:68px;border-radius:14px;background:${bannerStyle};display:grid;place-items:center;font-size:30px;flex-shrink:0;box-shadow:0 4px 16px rgba(0,0,0,0.25);">${u.emoji}</div>
+              <div style="flex:1;min-width:0;">
+                <div style="display:inline-flex;align-items:center;gap:5px;background:rgba(16,185,129,0.12);color:#10b981;font-size:0.68rem;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:5px;">🌿 UMKM Lokal Terverifikasi</div>
+                <div style="font-size:1.15rem;font-weight:800;color:var(--text-primary);margin-bottom:3px;line-height:1.2;">${u.name}</div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:center;gap:4px;"><i class="fas fa-location-dot" style="color:var(--primary)"></i> ${u.location}</span>
+                  <span style="display:inline-flex;align-items:center;gap:4px;background:rgba(245,158,11,0.12);color:#f59e0b;border-radius:20px;font-size:0.68rem;font-weight:700;padding:2px 8px;"><i class="fas fa-circle-check"></i> Verified</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stats -->
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:12px;overflow:hidden;margin-bottom:16px;">
+              <div style="background:var(--bg-card);padding:12px 8px;text-align:center;">
+                <div style="font-size:1.15rem;font-weight:800;color:var(--primary);">⭐ ${u.rating}</div>
+                <div style="font-size:0.68rem;color:var(--text-muted);margin-top:2px;">Rating</div>
+              </div>
+              <div style="background:var(--bg-card);padding:12px 8px;text-align:center;">
+                <div style="font-size:1.15rem;font-weight:800;color:var(--primary);">${u.sold.toLocaleString('id-ID')}+</div>
+                <div style="font-size:0.68rem;color:var(--text-muted);margin-top:2px;">Terjual</div>
+              </div>
+              <div style="background:var(--bg-card);padding:12px 8px;text-align:center;">
+                <div style="font-size:1.15rem;font-weight:800;color:var(--primary);">${u.yearFounded}</div>
+                <div style="font-size:0.68rem;color:var(--text-muted);margin-top:2px;">Berdiri</div>
+              </div>
+            </div>
+
+            <!-- Desc -->
+            <p style="font-size:0.86rem;color:var(--text-secondary);line-height:1.7;margin-bottom:16px;">${u.desc}</p>
+
+            <!-- Social -->
+            ${socialHTML ? `
+              <div style="font-size:0.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Hubungi Kami</div>
+              <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px;">${socialHTML}</div>
+            ` : ''}
+
+            <!-- CTA -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <button onclick="window.open('${u.social?.whatsapp||'#'}?text=Halo+saya+tertarik+dengan+produk+Anda','_blank')"
+                style="padding:12px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border:none;border-radius:12px;font-weight:600;font-size:0.86rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:all .2s;"
+                onmouseenter="this.style.transform='translateY(-1px)'" onmouseleave="this.style.transform=''">
+                <i class="fab fa-whatsapp"></i> Chat Sekarang
+              </button>
+              <button id="umkmSaveBtn_${u.id}" onclick="toggleUmkmSave('${u.id}',this)"
+                style="padding:12px;background:transparent;color:var(--primary);border:1.5px solid var(--primary);border-radius:12px;font-weight:600;font-size:0.86rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:all .2s;">
+                <i class="far fa-heart"></i> Simpan
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Products Section -->
+        <div style="padding:24px 16px 8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <div style="font-size:1.05rem;font-weight:800;color:var(--text-primary);">Produk <span style="color:var(--primary)">${u.name}</span></div>
+            <span style="font-size:0.75rem;color:var(--text-muted);">${u.products.length} item</span>
+          </div>
+          <!-- Filter tabs -->
+          <div style="display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;">
+            ${cats.map(c => `
+              <button onclick="filterUmkmProducts('${u.id}','${c}',this)"
+                style="white-space:nowrap;padding:6px 15px;border-radius:20px;font-size:0.78rem;font-weight:600;border:1.5px solid ${c==='Semua'?'var(--primary)':'var(--border)'};background:${c==='Semua'?'var(--primary)':'var(--bg-card)'};color:${c==='Semua'?'#fff':'var(--text-muted)'};cursor:pointer;transition:all .2s;" data-umkm-filter="${c}">
+                ${c}
+              </button>`).join('')}
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="umkmProductGrid_${u.id}" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:8px 16px 100px;">
+          ${renderUmkmProductCards(u.products, 'Semua')}
+        </div>
+      `;
+    }
+
+    function renderUmkmProductCards(products, filter) {
+      const list = filter === 'Semua' ? products : products.filter(p => p.category === filter);
+      if (!list.length) return `<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-muted);"><i class='fas fa-box-open' style='font-size:2.5rem;opacity:.3;display:block;margin-bottom:10px;'></i>Belum ada produk di kategori ini</div>`;
+      return list.map((p, i) => {
+        const badge = p.badge ? `<span style="position:absolute;top:8px;left:8px;font-size:0.6rem;font-weight:700;padding:3px 8px;border-radius:20px;text-transform:uppercase;${p.badge==='hot'?'background:#FF4444;color:#fff;':p.badge==='new'?'background:#25D366;color:#fff;':'background:#f59e0b;color:#1a1a1a;'}">${p.badge==='hot'?'🔥 Hot':p.badge==='new'?'✨ New':'🏷️ Sale'}</span>` : '';
+        const orig = p.originalPrice ? `<span style="font-size:0.7rem;color:#aaa;text-decoration:line-through;margin-left:3px;">${formatRp(p.originalPrice)}</span>` : '';
+        const disc = p.discount > 0 ? `<span style="font-size:0.67rem;font-weight:700;color:#10b981;margin-left:3px;">-${p.discount}%</span>` : '';
+        return `
+          <div onclick="openUmkmProductModal('${p.id}')"
+            style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s;animation:umkmFadeUp .4s ease ${i*0.05}s both;"
+            onmouseenter="this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,0.15)'"
+            onmouseleave="this.style.transform='';this.style.boxShadow=''">
+            <div style="height:110px;background:var(--bg-glass-light);display:grid;place-items:center;font-size:46px;position:relative;">
+              ${badge}
+              ${p.emoji}
+            </div>
+            <div style="padding:10px;">
+              <div style="font-size:0.8rem;font-weight:600;color:var(--text-primary);line-height:1.3;margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${p.name}</div>
+              <div style="display:flex;align-items:center;gap:3px;font-size:0.7rem;color:var(--text-muted);margin-bottom:6px;">
+                <span style="color:#f59e0b;">★</span> ${p.rating} · ${p.sold} terjual
+              </div>
+              <div style="margin-bottom:8px;">
+                <span style="font-size:0.95rem;font-weight:800;color:var(--primary);">${formatRp(p.price)}</span>${orig}${disc}
+              </div>
+              <button onclick="event.stopPropagation();window.open('${p.wa}','_blank')"
+                style="width:100%;padding:8px;background:#25D366;color:#fff;border:none;border-radius:9px;font-size:0.76rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:background .2s;"
+                onmouseenter="this.style.background='#1DA355'" onmouseleave="this.style.background='#25D366'">
+                <i class="fab fa-whatsapp"></i> Pesan via WA
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // Store all umkm products in flat map for modal lookup
+    const _umkmProductMap = {};
+    UMKM_PARTNERS.forEach(u => u.products.forEach(p => { _umkmProductMap[p.id] = { ...p, shopName: u.name }; }));
+
+    function openUmkmProductModal(pid) {
+      const p = _umkmProductMap[pid];
+      if (!p) return;
+      const orig = p.originalPrice ? `<span style="text-decoration:line-through;color:var(--text-muted);font-size:0.95rem;">${formatRp(p.originalPrice)}</span>` : '';
+      const disc = p.discount > 0 ? `<span style="background:#10b981;color:#fff;font-size:0.7rem;font-weight:700;padding:3px 9px;border-radius:20px;">-${p.discount}%</span>` : '';
+      document.getElementById('modalBody').innerHTML = `
+        <div style="text-align:center;padding:20px 0;font-size:5.5rem;">${p.emoji}</div>
+        <span style="display:inline-flex;align-items:center;gap:5px;background:rgba(16,185,129,0.12);color:#10b981;font-size:0.68rem;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:8px;">🌿 UMKM Lokal</span>
+        <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:6px;color:var(--text-primary);">${p.name}</h3>
+        <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:14px;display:flex;align-items:center;gap:5px;"><i class="fas fa-store" style="color:var(--primary)"></i> ${p.shopName}</div>
+        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:16px;">
+          <span style="font-size:1.5rem;font-weight:800;color:var(--primary);">${formatRp(p.price)}</span>
+          ${orig}${disc}
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:16px;padding:12px;background:var(--bg-glass-light);border-radius:12px;">${p.desc}</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px;">
+          <div style="text-align:center;padding:10px;background:var(--bg-glass-light);border-radius:12px;">
+            <div style="font-size:1rem;font-weight:800;">⭐ ${p.rating}</div>
+            <div style="font-size:0.67rem;color:var(--text-muted);">Rating</div>
+          </div>
+          <div style="text-align:center;padding:10px;background:var(--bg-glass-light);border-radius:12px;">
+            <div style="font-size:1rem;font-weight:800;">${p.sold}</div>
+            <div style="font-size:0.67rem;color:var(--text-muted);">Terjual</div>
+          </div>
+          <div style="text-align:center;padding:10px;background:var(--bg-glass-light);border-radius:12px;">
+            <div style="font-size:0.85rem;font-weight:800;">${p.category}</div>
+            <div style="font-size:0.67rem;color:var(--text-muted);">Kategori</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <a href="${p.wa}" target="_blank" rel="noopener"
+            style="padding:12px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;border:none;border-radius:12px;font-weight:600;font-size:0.86rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;">
+            <i class="fab fa-whatsapp"></i> Pesan Sekarang
+          </a>
+          <button onclick="closeModal()"
+            style="padding:12px;background:transparent;color:var(--text-muted);border:1.5px solid var(--border);border-radius:12px;font-weight:600;font-size:0.86rem;cursor:pointer;">
+            <i class="fas fa-times"></i> Tutup
+          </button>
+        </div>
+      `;
+      document.getElementById('modalTitle').textContent = p.name;
+      openModal('productModal');
+    }
+
+    function filterUmkmProducts(umkmId, cat, btn) {
+      _activeUMKMFilter = cat;
+      const u = UMKM_PARTNERS.find(x => x.id === umkmId);
+      if (!u) return;
+      // update button styles
+      btn.closest('div').querySelectorAll('button[data-umkm-filter]').forEach(b => {
+        b.style.background = 'var(--bg-card)';
+        b.style.color = 'var(--text-muted)';
+        b.style.borderColor = 'var(--border)';
+      });
+      btn.style.background = 'var(--primary)';
+      btn.style.color = '#fff';
+      btn.style.borderColor = 'var(--primary)';
+      document.getElementById(`umkmProductGrid_${umkmId}`).innerHTML = renderUmkmProductCards(u.products, cat);
+    }
+
+    function toggleUmkmSave(id, btn) {
+      const saved = btn.dataset.saved === '1';
+      if (saved) {
+        btn.dataset.saved = '0';
+        btn.innerHTML = '<i class="far fa-heart"></i> Simpan';
+        btn.style.background = 'transparent';
+        btn.style.color = 'var(--primary)';
+      } else {
+        btn.dataset.saved = '1';
+        btn.innerHTML = '<i class="fas fa-heart"></i> Tersimpan';
+        btn.style.background = 'var(--primary)';
+        btn.style.color = '#fff';
+        showToast(`${UMKM_PARTNERS.find(u=>u.id===id)?.name} disimpan!`, 'success');
+      }
+    }
+
+    // ══════════════════════════════════════════════════════
+    //  RENDER UMKM CARDS (GRID)
+    // ══════════════════════════════════════════════════════
+    function renderUMKMCards(cat) {
+      const grid = document.getElementById('umkmGrid');
+      if (!grid) return;
+      const list = cat === 'all' ? UMKM_PARTNERS : UMKM_PARTNERS.filter(u => u.category === cat);
+      if (!list.length) { grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:40px">Belum ada UMKM untuk kategori ini 😊</p>'; return; }
+      grid.innerHTML = list.map((u, i) => `
+        <div class="umkm-card" style="--uacct:${u.accent};animation-delay:${i*0.07}s">
+          <div class="umkm-banner" style="background:${u.banner}">
+            <span class="umkm-cat-badge">${u.catLabel}</span>
+            <div class="umkm-logo">${u.emoji}</div>
+          </div>
+          <div class="umkm-body">
+            <div class="umkm-name">${u.name}</div>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:4px;display:flex;align-items:center;gap:4px;">
+              <i class="fas fa-location-dot" style="color:var(--primary);font-size:10px;"></i> ${u.location}
+            </div>
+            <div class="umkm-desc">${u.desc}</div>
+            <div class="umkm-meta">
+              <span class="umkm-rating"><i class="fas fa-star"></i> ${u.rating}</span>
+              <span class="umkm-sold">${u.sold.toLocaleString('id-ID')} terjual</span>
+              <span style="font-size:11px;color:var(--text-muted);">· ${u.products.length} produk</span>
+            </div>
+          </div>
+          <div class="umkm-socials">
+            ${u.social?.instagram ? `<a class="umkm-social-btn umkm-ig" href="${u.social.instagram}" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram</a>` : ''}
+            ${u.social?.whatsapp  ? `<a class="umkm-social-btn" href="${u.social.whatsapp}" target="_blank" rel="noopener" style="color:#25D366;border-color:#25D366;"><i class="fab fa-whatsapp"></i> WhatsApp</a>` : ''}
+            ${u.social?.tiktok    ? `<a class="umkm-social-btn umkm-tt" href="${u.social.tiktok}" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i> TikTok</a>` : ''}
+          </div>
+          <div class="umkm-footer">
+            <button class="umkm-btn-detail" onclick="openUmkmPage('${u.id}')">
+              Lihat Profil & Produk <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Filter pills
+    document.getElementById('umkmFilterBar')?.addEventListener('click', e => {
+      const pill = e.target.closest('.umkm-pill');
+      if (!pill) return;
+      document.querySelectorAll('.umkm-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      renderUMKMCards(pill.dataset.ucat);
+    });
+
+    renderUMKMCards('all');
+
+    // Show mobile search btn on small screens
+    if (window.innerWidth <= 768) {
+      document.getElementById('mobileSearchBtn')?.style.setProperty('display', 'flex');
+    }
+  </script>
+</body>
+
+</html>
